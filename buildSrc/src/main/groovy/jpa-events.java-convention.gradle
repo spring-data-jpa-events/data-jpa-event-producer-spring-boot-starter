@@ -22,7 +22,7 @@ spotless {
   ratchetFrom 'origin/main'
   java {
     target project.fileTree(dir: 'src', include: '**/*.java')
-    googleJavaFormat('2.0.0')
+    googleJavaFormat('1.28.0')
     removeUnusedImports()
   }
 }
