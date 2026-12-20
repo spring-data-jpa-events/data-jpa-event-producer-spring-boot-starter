@@ -27,11 +27,8 @@ spotless {
   }
 }
 
-// Jackson 2.x is pinned separately from the Spring Boot BOM (which manages Jackson 3 from Boot 4 on);
-// 2.21.1+ is required to fix GHSA-72hv-8253-57qq (DoS via Number Length Constraint Bypass in Async Parser).
 dependencies {
   implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
-  implementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
   testImplementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
   annotationProcessor platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
   testAnnotationProcessor platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
