@@ -2,7 +2,6 @@ package com.github.spring.data.jpa.event.producer.autoconfigure;
 
 import static java.util.stream.Collectors.toSet;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.spring.data.jpa.event.producer.EntityEventToKafkaEventHandler;
 import com.github.spring.data.jpa.event.producer.jpa.listener.HibernateEventListener;
 import com.github.spring.data.jpa.event.producer.mapper.EntityToEventMapperDefaultImpl;
@@ -20,6 +19,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.orm.jpa.JpaTransactionManager;
+import tools.jackson.databind.ObjectMapper;
 
 @Configuration
 @ConditionalOnClass({EventListenerRegistry.class, KafkaTemplate.class, ObjectMapper.class})

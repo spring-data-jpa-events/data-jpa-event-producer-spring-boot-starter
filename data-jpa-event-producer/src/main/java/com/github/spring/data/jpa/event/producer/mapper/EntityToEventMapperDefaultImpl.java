@@ -1,10 +1,10 @@
 package com.github.spring.data.jpa.event.producer.mapper;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.spring.data.jpa.event.producer.mapper.EntityEvent.Action;
 import java.time.Instant;
 import lombok.AllArgsConstructor;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @AllArgsConstructor
 public class EntityToEventMapperDefaultImpl<E> implements EntityToEventMapper<E> {
@@ -25,7 +25,7 @@ public class EntityToEventMapperDefaultImpl<E> implements EntityToEventMapper<E>
       var event = new EntityEvent<>(action, entity, Instant.now());
       return objectMapper.writeValueAsString(event);
 
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new EventMappingException("Error mapping entity to event", e);
     }
   }

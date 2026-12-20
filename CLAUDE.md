@@ -7,7 +7,7 @@ Spring Boot starter (part of the `spring-data-jpa-events` org). Annotate a JPA e
 - `data-jpa-event-producer-spring-boot-autoconfigure` — `@EventProducer` annotation + `DataJpaEventProducerAutoconfiguration` (scans JPA metamodel for annotated entities, registers listeners on Hibernate `EventListenerRegistry`, provides a `@Primary JpaTransactionManager`). Registered via `META-INF/spring/...AutoConfiguration.imports`.
 - `data-jpa-event-producer-spring-boot-starter` — empty aggregator exposing the two modules as `api`.
 - `data-jpa-event-producer-spring-boot-sample-app` — sample app + the only tests (`SampleApplicationIT`: Postgres via Testcontainers JDBC URL, `@EmbeddedKafka`, Awaitility).
-- `buildSrc` — convention plugin `jpa-events.java-convention` (Java 17 toolchain, Lombok, Spotless/google-java-format 1.27.0, Spring Boot BOM via dependency-management, publishing to GitHub Packages, jackson-bom override 2.21.1 for GHSA-72hv-8253-57qq, test filter `*Test|*IT|*CT`).
+- `buildSrc` — convention plugin `jpa-events.java-convention` (Java 17 toolchain, Lombok, Spotless/google-java-format 1.28.0 (2.x needs JDK 21), Spring Boot 4 BOM via Gradle `platform()` imports, publishing to GitHub Packages, Jackson 3 (`tools.jackson`) managed by the Boot BOM, test filter `*Test|*IT|*CT`).
 
 ## Commands
 - `./gradlew build` / `./gradlew test` (CI runs both; ITs need Docker for Testcontainers).
