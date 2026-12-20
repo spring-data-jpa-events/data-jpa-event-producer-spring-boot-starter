@@ -20,7 +20,7 @@ import org.springframework.test.context.ActiveProfiles;
 @ActiveProfiles("test")
 @DirtiesContext
 @EmbeddedKafka(
-    count = 3,
+    count = 1,
     topics = {"organization", "user"})
 public class SampleApplicationIT {
 
