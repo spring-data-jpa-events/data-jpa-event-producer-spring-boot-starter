@@ -4,6 +4,13 @@ name: Gradle Package
 on:
   release:
     types: [created]
+  # Manual publish of an existing release tag, e.g. one created before the release job used a GitHub App token.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (for example v1.1.2)'
+        required: true
+        type: string
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,6 +21,7 @@ jobs:
     - uses: actions/checkout@v4
       with:
         fetch-depth: 0
+        ref: ${{ inputs.tag || github.ref }}
     - name: Set up JDK 25
       uses: actions/setup-java@v4
       with:

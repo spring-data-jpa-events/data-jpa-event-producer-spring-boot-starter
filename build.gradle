@@ -4,4 +4,5 @@ plugins {
 }
 
 group = 'com.github.spring-data-jpa-events'
-version = gitVersion()
+// Release tags look like v1.2.3; publish the version without the leading "v".
+version = gitVersion().replaceFirst(/^v/, '')
