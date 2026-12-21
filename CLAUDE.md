@@ -7,10 +7,11 @@ Spring Boot starter (part of the `spring-data-jpa-events` org). Annotate a JPA e
 - `data-jpa-event-producer-spring-boot-autoconfigure` — `@EventProducer` annotation + `DataJpaEventProducerAutoconfiguration` (scans JPA metamodel for annotated entities, registers listeners on Hibernate `EventListenerRegistry`, provides a `@Primary JpaTransactionManager`). Registered via `META-INF/spring/...AutoConfiguration.imports`.
 - `data-jpa-event-producer-spring-boot-starter` — empty aggregator exposing the two modules as `api`.
 - `data-jpa-event-producer-spring-boot-sample-app` — sample app + the only tests (`SampleApplicationIT`: Postgres via Testcontainers JDBC URL, `@EmbeddedKafka`, Awaitility).
-- `buildSrc` — convention plugin `jpa-events.java-convention` (Java 17 toolchain, Lombok, Spotless/google-java-format 1.28.0 (2.x needs JDK 21), Spring Boot 4 BOM via Gradle `platform()` imports, publishing to GitHub Packages, Jackson 3 (`tools.jackson`) managed by the Boot BOM, test filter `*Test|*IT|*CT`).
+- `buildSrc` — convention plugin `jpa-events.java-convention` (Java 17 toolchain, Lombok, Spotless/google-java-format 1.37.0 (does not run on JDK 17; 2.0.0 exists but not adopted), Spring Boot 4.2.1 BOM via Gradle `platform()` imports, publishing to GitHub Packages, Jackson 3 (`tools.jackson`) managed by the Boot BOM, test filter `*Test|*IT|*CT`).
 
 ## Commands
-- `./gradlew build` / `./gradlew test` (CI runs both; ITs need Docker for Testcontainers).
+- `./gradlew build` / `./gradlew test` (CI runs both; ITs need Docker for Testcontainers; `SampleApplicationIT` runs 5 tests).
+- Run Gradle on **JDK 25**: google-java-format 1.37.0 does not run on JDK 17, and versions before 1.30.0 do not run on JDK 25. CI (`gradle.yml`, `gradle-publish.yml`) uses JDK 25 (Temurin); the compile toolchain stays Java 17. When bumping the formatter, JDK or Boot version, change the consumer repo's `buildSrc` too.
 - `./gradlew spotlessApply` before committing; Spotless uses `ratchetFrom 'origin/main'` so only changed files are checked.
 - Version comes from git tags (`com.palantir.git-version`); releases via `semantic-release` on `main` — use conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`).
 
