@@ -32,6 +32,17 @@ dependencies {
   testImplementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
   annotationProcessor platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
   testAnnotationProcessor platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+
+  // The Spring Boot BOM does not manage these two, and the kafka-clients it manages still pulls in
+  // vulnerable versions. Remove the constraints once Boot's Kafka version ships fixed ones.
+  constraints {
+    implementation('org.xerial.snappy:snappy-java:1.1.10.11') {
+      because 'GHSA-gwq9-9ffj-mvrv, GHSA-xqrx-qh46-34m7, GHSA-q233-g92q-qxp6 (fixed in 1.1.10.9)'
+    }
+    implementation('at.yawk.lz4:lz4-java:1.11.4') {
+      because 'GHSA-mcr4-qmvw-px4g, GHSA-343h-94h5-c4wr, GHSA-gm45-99xc-r7wv (fixed in 1.11.4)'
+    }
+  }
 }
 
 test {
