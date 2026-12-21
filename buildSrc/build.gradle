@@ -7,6 +7,8 @@ repositories {
 }
 
 dependencies {
+  // Align the build tooling's transitive dependencies (e.g. commons-lang3) with Spring Boot's managed versions.
+  implementation platform('org.springframework.boot:spring-boot-dependencies:4.2.1')
   implementation 'com.diffplug.spotless:spotless-plugin-gradle:8.12.0'
   implementation 'io.freefair.lombok:io.freefair.lombok.gradle.plugin:9.8.3'
   implementation 'io.spring.dependency-management:io.spring.dependency-management.gradle.plugin:1.1.7'
